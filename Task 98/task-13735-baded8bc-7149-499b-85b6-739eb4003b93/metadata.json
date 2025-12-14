@@ -1,0 +1,307 @@
+{
+  "task_id": "13735",
+  "os": "Linux",
+  "events": [
+    {
+      "eventId": "584d0635-ca73-456d-a018-2a65c984825a",
+      "type": "click",
+      "name": "click left-click",
+      "startTimestamp": 2.943,
+      "endTimestamp": 3.06,
+      "startScreenshot": "https://storage.googleapis.com/video-annotation-tool-new/screenshot_08428867-d6a9-4db8-a8e9-87c0f7e1b541.png",
+      "endScreenshot": "https://storage.googleapis.com/video-annotation-tool-new/screenshot_7f926c50-63ec-40c1-91ca-3c8f34b6c56f.png",
+      "metadata": {
+        "coordinates": {
+          "x": 47,
+          "y": 775,
+          "numberOfClicks": 1,
+          "button": "left-click"
+        }
+      }
+    },
+    {
+      "eventId": "wait-584d0635-ca73-456d-a018-2a65c984825a-22322bfe-37af-495f-97be-a256d0049a72",
+      "type": "wait",
+      "name": "wait 19.105s",
+      "metadata": {}
+    },
+    {
+      "eventId": "22322bfe-37af-495f-97be-a256d0049a72",
+      "type": "click",
+      "name": "click left-click",
+      "startTimestamp": 22.165,
+      "endTimestamp": 22.262,
+      "startScreenshot": "https://storage.googleapis.com/video-annotation-tool-new/screenshot_3ff4427e-fd3e-4f36-9471-4be506c22c3b.png",
+      "endScreenshot": "https://storage.googleapis.com/video-annotation-tool-new/screenshot_8dce3dda-7ec5-415a-80eb-7e6a703dfbd2.png",
+      "metadata": {
+        "coordinates": {
+          "x": 223,
+          "y": 152,
+          "numberOfClicks": 1,
+          "button": "left-click"
+        }
+      }
+    },
+    {
+      "eventId": "729812d6-2f6c-46db-8876-b002273c0cb4",
+      "type": "click",
+      "name": "click left-click",
+      "startTimestamp": 25.428,
+      "endTimestamp": 25.615,
+      "startScreenshot": "https://storage.googleapis.com/video-annotation-tool-new/screenshot_6f0771c2-7de6-4c52-ac03-c912d173d2ba.png",
+      "endScreenshot": "https://storage.googleapis.com/video-annotation-tool-new/screenshot_0c76acd8-95c6-41b8-9b55-0cf872b6bbe5.png",
+      "metadata": {
+        "coordinates": {
+          "x": 239,
+          "y": 231,
+          "numberOfClicks": 1,
+          "button": "left-click"
+        }
+      }
+    },
+    {
+      "eventId": "wait-729812d6-2f6c-46db-8876-b002273c0cb4-2b4fcf3f-6dd6-4d83-bae7-e0d09f65522f",
+      "type": "wait",
+      "name": "wait 8.527s",
+      "metadata": {}
+    },
+    {
+      "eventId": "2b4fcf3f-6dd6-4d83-bae7-e0d09f65522f",
+      "type": "click",
+      "name": "click left-click",
+      "startTimestamp": 34.142,
+      "endTimestamp": 34.238,
+      "startScreenshot": "https://storage.googleapis.com/video-annotation-tool-new/screenshot_1e1ce0a7-49a7-43d2-9b9a-e895c831ee14.png",
+      "endScreenshot": "https://storage.googleapis.com/video-annotation-tool-new/screenshot_18c30695-9070-4679-8850-85249d02bdeb.png",
+      "metadata": {
+        "coordinates": {
+          "x": 221,
+          "y": 191,
+          "numberOfClicks": 1,
+          "button": "left-click"
+        }
+      }
+    },
+    {
+      "eventId": "97906bcd-72e3-4daf-950e-9da5aebefaa6",
+      "type": "click",
+      "name": "click left-click",
+      "startTimestamp": 38.12,
+      "endTimestamp": 38.202,
+      "startScreenshot": "https://storage.googleapis.com/video-annotation-tool-new/screenshot_46603893-7022-4927-b45f-8a5596b5dcae.png",
+      "endScreenshot": "https://storage.googleapis.com/video-annotation-tool-new/screenshot_4a5a77ef-4330-46ce-923a-2b0441630feb.png",
+      "metadata": {
+        "coordinates": {
+          "x": 967,
+          "y": 734,
+          "numberOfClicks": 1,
+          "button": "left-click"
+        }
+      }
+    },
+    {
+      "eventId": "wait-97906bcd-72e3-4daf-950e-9da5aebefaa6-9e28d4a8-fe2f-4326-8f1c-248c0b9dd53c",
+      "type": "wait",
+      "name": "wait 17.414s",
+      "metadata": {}
+    },
+    {
+      "eventId": "9e28d4a8-fe2f-4326-8f1c-248c0b9dd53c",
+      "type": "click",
+      "name": "click left-click",
+      "startTimestamp": 55.616,
+      "endTimestamp": 55.748,
+      "startScreenshot": "https://storage.googleapis.com/video-annotation-tool-new/screenshot_51d6c205-0d15-462e-87bc-e87cbe42007d.png",
+      "endScreenshot": "https://storage.googleapis.com/video-annotation-tool-new/screenshot_d29ce1a1-c8fc-48cf-ba1d-2a31245a78c1.png",
+      "metadata": {
+        "coordinates": {
+          "x": 1123,
+          "y": 686,
+          "numberOfClicks": 1,
+          "button": "left-click"
+        }
+      }
+    },
+    {
+      "eventId": "wait-9e28d4a8-fe2f-4326-8f1c-248c0b9dd53c-7cde866d-65b2-4df1-bd7f-c527a6fe4011",
+      "type": "wait",
+      "name": "wait 13.779s",
+      "metadata": {}
+    },
+    {
+      "eventId": "7cde866d-65b2-4df1-bd7f-c527a6fe4011",
+      "type": "click",
+      "name": "click left-click",
+      "startTimestamp": 69.527,
+      "endTimestamp": 69.602,
+      "startScreenshot": "https://storage.googleapis.com/video-annotation-tool-new/screenshot_e4a55c71-88f1-4c8a-813d-8cfbfb64dafa.png",
+      "endScreenshot": "https://storage.googleapis.com/video-annotation-tool-new/screenshot_99c0162f-ce14-4797-9c34-960d0caf3b58.png",
+      "metadata": {
+        "coordinates": {
+          "x": 511,
+          "y": 150,
+          "numberOfClicks": 1,
+          "button": "left-click"
+        }
+      }
+    },
+    {
+      "eventId": "wait-7cde866d-65b2-4df1-bd7f-c527a6fe4011-a3464a6d-5c08-4ba8-b139-8fa3df4fa38b",
+      "type": "wait",
+      "name": "wait 16.011s",
+      "metadata": {}
+    },
+    {
+      "eventId": "a3464a6d-5c08-4ba8-b139-8fa3df4fa38b",
+      "type": "click",
+      "name": "click left-click",
+      "startTimestamp": 85.613,
+      "endTimestamp": 85.729,
+      "startScreenshot": "https://storage.googleapis.com/video-annotation-tool-new/screenshot_6b2d2f44-0009-473e-9bd8-01e7a539ec29.png",
+      "endScreenshot": "https://storage.googleapis.com/video-annotation-tool-new/screenshot_8a720031-0ab7-48c6-9ec8-5984367cdfd4.png",
+      "metadata": {
+        "coordinates": {
+          "x": 543,
+          "y": 413,
+          "numberOfClicks": 1,
+          "button": "left-click"
+        }
+      }
+    },
+    {
+      "eventId": "wait-a3464a6d-5c08-4ba8-b139-8fa3df4fa38b-440b8b4d-69a4-4980-b0ed-7a2110789d86",
+      "type": "wait",
+      "name": "wait 74.711s",
+      "metadata": {}
+    },
+    {
+      "eventId": "440b8b4d-69a4-4980-b0ed-7a2110789d86",
+      "type": "dragFromTo",
+      "name": "drag: 1",
+      "startTimestamp": 160.44,
+      "dragReleaseTimestamp": 167.568,
+      "endTimestamp": 167.568,
+      "startScreenshot": "https://storage.googleapis.com/video-annotation-tool-new/screenshot_08597e9a-7a5a-42a8-b0b5-bd613555b74c.png",
+      "endScreenshot": "https://storage.googleapis.com/video-annotation-tool-new/screenshot_5fe88c5a-7edc-4b7d-ad38-8cb7a7126de4.png",
+      "dragReleaseScreenshot": "https://storage.googleapis.com/video-annotation-tool-new/screenshot_b48a5cc6-99c4-4127-81cb-54a9ffa13757.png",
+      "metadata": {
+        "coordinates": {
+          "x": 556,
+          "y": 415,
+          "x2": 537,
+          "y2": 389
+        }
+      }
+    },
+    {
+      "eventId": "wait-440b8b4d-69a4-4980-b0ed-7a2110789d86-77c6b5a1-0834-45ff-b103-074e2c5b0be0",
+      "type": "wait",
+      "name": "wait 5.509s",
+      "metadata": {}
+    },
+    {
+      "eventId": "77c6b5a1-0834-45ff-b103-074e2c5b0be0",
+      "type": "click",
+      "name": "click left-click",
+      "startTimestamp": 173.077,
+      "endTimestamp": 173.222,
+      "startScreenshot": "https://storage.googleapis.com/video-annotation-tool-new/screenshot_799f1a7f-2f83-46cd-b80c-e6db542971ff.png",
+      "endScreenshot": "https://storage.googleapis.com/video-annotation-tool-new/screenshot_51106584-1df9-4687-bd87-458711ada2e1.png",
+      "metadata": {
+        "coordinates": {
+          "x": 724,
+          "y": 720,
+          "numberOfClicks": 1,
+          "button": "left-click"
+        }
+      }
+    },
+    {
+      "eventId": "wait-77c6b5a1-0834-45ff-b103-074e2c5b0be0-8411f518-5ca9-4159-a490-5cc867f67e43",
+      "type": "wait",
+      "name": "wait 14.044s",
+      "metadata": {}
+    },
+    {
+      "eventId": "8411f518-5ca9-4159-a490-5cc867f67e43",
+      "type": "click",
+      "name": "click left-click",
+      "startTimestamp": 187.266,
+      "endTimestamp": 187.378,
+      "startScreenshot": "https://storage.googleapis.com/video-annotation-tool-new/screenshot_1502db8f-9735-49d9-b13b-af8e2d6e41e2.png",
+      "endScreenshot": "https://storage.googleapis.com/video-annotation-tool-new/screenshot_1d1e070a-aa95-4a94-af56-dfce2718e2c6.png",
+      "metadata": {
+        "coordinates": {
+          "x": 224,
+          "y": 149,
+          "numberOfClicks": 1,
+          "button": "left-click"
+        }
+      }
+    },
+    {
+      "eventId": "wait-8411f518-5ca9-4159-a490-5cc867f67e43-e5119433-174c-42c6-813f-1f770ab3d538",
+      "type": "wait",
+      "name": "wait 12.107s",
+      "metadata": {}
+    },
+    {
+      "eventId": "e5119433-174c-42c6-813f-1f770ab3d538",
+      "type": "click",
+      "name": "click left-click",
+      "startTimestamp": 199.485,
+      "endTimestamp": 199.588,
+      "startScreenshot": "https://storage.googleapis.com/video-annotation-tool-new/screenshot_6a3a7925-0316-4363-ba91-e59e0d8ce5f7.png",
+      "endScreenshot": "https://storage.googleapis.com/video-annotation-tool-new/screenshot_ff5c0248-6287-4256-914a-92665e6134d9.png",
+      "metadata": {
+        "coordinates": {
+          "x": 270,
+          "y": 345,
+          "numberOfClicks": 1,
+          "button": "left-click"
+        }
+      }
+    },
+    {
+      "eventId": "wait-e5119433-174c-42c6-813f-1f770ab3d538-5ed71b83-8e86-4a9b-bffa-978541551915",
+      "type": "wait",
+      "name": "wait 37.209s",
+      "metadata": {}
+    },
+    {
+      "eventId": "5ed71b83-8e86-4a9b-bffa-978541551915",
+      "type": "typing",
+      "name": "typing Brightness",
+      "startTimestamp": 236.797,
+      "endTimestamp": 242.816,
+      "startScreenshot": "https://storage.googleapis.com/video-annotation-tool-new/screenshot_e2b1a34c-deb7-494f-bb59-7ce82096902c.png",
+      "endScreenshot": "https://storage.googleapis.com/video-annotation-tool-new/screenshot_c64b996a-119a-41c8-9442-4e1265ada0bf.png",
+      "metadata": {
+        "text": "Brightness"
+      }
+    },
+    {
+      "eventId": "wait-5ed71b83-8e86-4a9b-bffa-978541551915-1dfbe3f6-681a-4701-ac45-b68e85dc12ed",
+      "type": "wait",
+      "name": "wait 12.977s",
+      "metadata": {}
+    },
+    {
+      "eventId": "1dfbe3f6-681a-4701-ac45-b68e85dc12ed",
+      "type": "click",
+      "name": "click left-click",
+      "startTimestamp": 255.793,
+      "endTimestamp": 255.904,
+      "startScreenshot": "https://storage.googleapis.com/video-annotation-tool-new/screenshot_5d824cd5-92eb-464c-9aea-e86e4f462b42.png",
+      "endScreenshot": "https://storage.googleapis.com/video-annotation-tool-new/screenshot_94df3e18-0889-40d6-a7bf-03c2e72759e5.png",
+      "metadata": {
+        "coordinates": {
+          "x": 949,
+          "y": 726,
+          "numberOfClicks": 1,
+          "button": "left-click"
+        }
+      }
+    }
+  ]
+}

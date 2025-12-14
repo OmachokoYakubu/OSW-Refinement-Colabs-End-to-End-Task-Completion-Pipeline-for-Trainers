@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Preview: Task 98</title>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+      @import url('https://fonts.googleapis.com/css2?family=Source+Code+Pro:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+
+      * {
+        font-family: Poppins, sans-serif !important;
+      }
+
+      code,
+      pre,
+      code *,
+      pre * {
+        font-family: 'Source Code Pro', monospace !important;
+      }
+
+      html,
+      body {
+        border: none;
+        margin: 0;
+        padding: 0;
+        background-color: rgb(26, 32, 44);
+        color: white;
+      }
+
+      .container {
+        height: 100vh;
+        width: 100vw;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-rows: 6em minmax(0, 1fr);
+        grid-template-areas: 'header header' 'video events';
+        row-gap: 0.5em;
+        column-gap: 0.5em;
+      }
+
+      .video-container {
+        grid-area: video;
+
+        & > video {
+          max-width: 100%;
+        }
+      }
+
+      .events-container {
+        grid-area: events;
+        max-height: 100%;
+        overflow-y: scroll;
+      }
+
+      .header-container {
+        grid-area: header;
+        padding: 0.5em;
+        background-color: rgb(23, 25, 35);
+      }
+    </style>
+    <template id="icon-typing">
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        part="icon"
+        class="icon icon-typing"
+        viewBox="0 0 576 512"
+      >
+        <!--!Font Awesome Free 6.5.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2024 Fonticons, Inc.-->
+        <path
+          fill="currentColor"
+          d="M64 64C28.7 64 0 92.7 0 128V384c0 35.3 28.7 64 64 64H512c35.3 0 64-28.7 64-64V128c0-35.3-28.7-64-64-64H64zm16 64h32c8.8 0 16 7.2 16 16v32c0 8.8-7.2 16-16 16H80c-8.8 0-16-7.2-16-16V144c0-8.8 7.2-16 16-16zM64 240c0-8.8 7.2-16 16-16h32c8.8 0 16 7.2 16 16v32c0 8.8-7.2 16-16 16H80c-8.8 0-16-7.2-16-16V240zm16 80h32c8.8 0 16 7.2 16 16v32c0 8.8-7.2 16-16 16H80c-8.8 0-16-7.2-16-16V336c0-8.8 7.2-16 16-16zm80-176c0-8.8 7.2-16 16-16h32c8.8 0 16 7.2 16 16v32c0 8.8-7.2 16-16 16H176c-8.8 0-16-7.2-16-16V144zm16 80h32c8.8 0 16 7.2 16 16v32c0 8.8-7.2 16-16 16H176c-8.8 0-16-7.2-16-16V240c0-8.8 7.2-16 16-16zM160 336c0-8.8 7.2-16 16-16H400c8.8 0 16 7.2 16 16v32c0 8.8-7.2 16-16 16H176c-8.8 0-16-7.2-16-16V336zM272 128h32c8.8 0 16 7.2 16 16v32c0 8.8-7.2 16-16 16H272c-8.8 0-16-7.2-16-16V144c0-8.8 7.2-16 16-16zM256 240c0-8.8 7.2-16 16-16h32c8.8 0 16 7.2 16 16v32c0 8.8-7.2 16-16 16H272c-8.8 0-16-7.2-16-16V240zM368 128h32c8.8 0 16 7.2 16 16v32c0 8.8-7.2 16-16 16H368c-8.8 0-16-7.2-16-16V144c0-8.8 7.2-16 16-16zM352 240c0-8.8 7.2-16 16-16h32c8.8 0 16 7.2 16 16v32c0 8.8-7.2 16-16 16H368c-8.8 0-16-7.2-16-16V240zM464 128h32c8.8 0 16 7.2 16 16v32c0 8.8-7.2 16-16 16H464c-8.8 0-16-7.2-16-16V144c0-8.8 7.2-16 16-16zM448 240c0-8.8 7.2-16 16-16h32c8.8 0 16 7.2 16 16v32c0 8.8-7.2 16-16 16H464c-8.8 0-16-7.2-16-16V240zm16 80h32c8.8 0 16 7.2 16 16v32c0 8.8-7.2 16-16 16H464c-8.8 0-16-7.2-16-16V336c0-8.8 7.2-16 16-16z"
+        />
+      </svg>
+    </template>
+    <template id="icon-click">
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        part="icon"
+        class="icon icon-click"
+        viewBox="0 0 384 512"
+      >
+        <!--!Font Awesome Free 6.5.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2024 Fonticons, Inc.-->
+        <path
+          fill="currentColor"
+          d="M0 192H176V0H160C71.6 0 0 71.6 0 160v32zm0 32V352c0 88.4 71.6 160 160 160h64c88.4 0 160-71.6 160-160V224H192 0zm384-32V160C384 71.6 312.4 0 224 0H208V192H384z"
+        />
+      </svg>
+    </template>
+    <template id="icon-scroll">
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        part="icon"
+        class="icon icon-scroll"
+        viewBox="0 0 576 512"
+      >
+        <!--!Font Awesome Free 6.5.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2024 Fonticons, Inc.-->
+        <path
+          fill="currentColor"
+          d="M0 80v48c0 17.7 14.3 32 32 32H48 96V80c0-26.5-21.5-48-48-48S0 53.5 0 80zM112 32c10 13.4 16 30 16 48V384c0 35.3 28.7 64 64 64s64-28.7 64-64v-5.3c0-32.4 26.3-58.7 58.7-58.7H480V128c0-53-43-96-96-96H112zM464 480c61.9 0 112-50.1 112-112c0-8.8-7.2-16-16-16H314.7c-14.7 0-26.7 11.9-26.7 26.7V384c0 53-43 96-96 96H368h96z"
+        />
+      </svg>
+    </template>
+  </head>
+  <body>
+    <div class="container">
+      <header class="header-container">
+        <h1>Task 98</h1>
+      </header>
+      <div class="video-container">
+        <video crossorigin="anonymous" controls id="video-player">
+          <source src="video.mp4" />
+          <source src="https://storage.googleapis.com/video-annotation-tool-new/e2699bf0-9701-4de0-821a-27b458a8662a-converted-d624fe08-c22e-4774-80f8-b1a76455015c-data-1764585010701.mp4" />
+        </video>
+      </div>
+      <div class="events-container"></div>
+    </div>
+    <script type="module">
+      const icons = new Map(
+        ['click', 'typing', 'scroll'].map((name) => [
+          name,
+          document.getElementById(`icon-${name}`).content,
+        ])
+      );
+
+      customElements.define(
+        'type-icon',
+        class extends HTMLElement {
+          constructor() {
+            super();
+
+            const name = this.getAttribute('name');
+
+            const icon = icons.get(name);
+
+            const root = this.attachShadow({ mode: 'open' });
+
+            const style = document.createElement('style');
+
+            style.textContent = `
+              .icon {
+                width: 1em;
+                height: 1em;
+                vertical-align: -0.125em;
+              }
+            `;
+            root.appendChild(style);
+
+            if (!icon) {
+              const warn = document.createElement('i');
+              warn.textContent = `Unknown icon: ${name}`;
+              root.appendChild(warn);
+              return;
+            }
+
+            root.appendChild(icon.cloneNode(true));
+          }
+        }
+      );
+    </script>
+    <script type="module">
+      customElements.define(
+        'event-info',
+        class EventInfo extends HTMLParagraphElement {
+          constructor() {
+            super();
+            const event = JSON.parse(this.getAttribute('event'));
+
+            const root = this.attachShadow({ mode: 'open' });
+            const style = document.createElement('style');
+
+            style.textContent = `
+            :host([is-current]) {
+              & .container {
+                background-color: rgb(99, 179, 237);
+              }
+            }
+
+            .container {
+              display: grid;
+              height: 200px;
+              grid-template-rows: 2em 2em minmax(0, 1fr);
+              grid-template-columns: repeat(2, minmax(0, 1fr));
+              grid-template-areas: "title title" "data data" "start end";
+              column-gap: 0.25em;
+              position: relative;
+              border-bottom: 1px solid #FFF;
+            }
+
+            .title {
+              grid-area: title;
+            }
+
+            .data {
+              grid-area: data;
+            }
+
+            .start-screenshot {
+              grid-area: start;
+
+            }
+
+            .end-screenshot {
+              grid-area: end;
+
+            }
+
+            img {
+              max-width: 100%;
+              max-height: 100%;
+
+              &:hover {
+                position: absolute;
+                z-index: 10;
+                transform: scale(1);
+              }
+            }
+
+            .popover {
+              position: relative;
+              padding: 2em;
+            }
+
+            .popover-toggle {
+              border: none;
+              width: 1.5em;
+              height: 1.5em;
+              border-radius: 50%;
+              background-color: wheat;
+              font-weight: bold;
+            }
+
+            .popover-close {
+              position: absolute;
+              top: 0.5em;
+              right: 0.5em;
+              border: none;
+              border-radius: 50%;
+            }
+
+            ,popover-content {
+              min-heigh: 100px;
+            }
+          `;
+            root.appendChild(style);
+
+            const wrapper = document.createElement('div');
+
+            wrapper.className = 'container';
+            wrapper.insertAdjacentHTML(
+              'afterbegin',
+              `<div class="title">
+                <type-icon name="${event.type}" class="icon" title="${
+                event.type
+              }"></type-icon>
+                <span>
+                ${event.name}: ${formatDuration(
+                event.start
+              )}&nbsp;&rarr;&nbsp;${formatDuration(event.end)}
+                </span>
+                <button class="popover-toggle" popovertarget="ev_info_${
+                  event.id
+                }" id="ev_info_toggler_${event.id}">I</button>
+                <div class="popover" popover id="ev_info_${
+                  event.id
+                }" anchor="ev_info_toggler_${event.id}">
+                  <button class="popover-close" popovertarget="ev_info_${
+                    event.id
+                  }" popovertargetaction="hide">
+                    <span aria-hidden=”true”>❌</span>
+                  </button>
+                  <div class="popover-content">
+                  ${event.description || 'No description available'}
+                  </div>
+                </div>
+              </div>
+              <div class="data">${JSON.stringify(event.data)}</div>
+              <div class="start-screenshot">
+                <img class="start" src="screenshots/${
+                  event.id
+                }_start_${formatDuration(event.start).replace(/:/g, '-')}.png"/>
+              </div>
+              <div class="end-screenshot">
+                <img class="end" src="screenshots/${
+                  event.id
+                }_end_${formatDuration(event.end).replace(/:/g, '-')}.png"/>
+              </div>
+              `
+            );
+
+            root.append(wrapper);
+          }
+        },
+        { extends: 'p' }
+      );
+
+      function formatDuration(seconds) {
+        const t = seconds * 1000;
+        const h = Math.trunc(t / 3600000) % 24,
+          m = Math.trunc(t / 60000) % 60,
+          s = Math.trunc(t / 1000) % 60,
+          ms = Math.trunc(t) % 1000;
+
+        return [
+          ...(h ? [pad(h), ':'] : []),
+          pad(m),
+          ':',
+          pad(s),
+          '.',
+          pad(ms, 3),
+        ].join('');
+      }
+
+      function pad(value, digits = 2) {
+        const str = value.toString();
+        const size = Math.max(digits - str.length, 0);
+
+        return `${'0'.repeat(size)}${str}`;
+      }
+    </script>
+    <script type="module">
+      const task = JSON.parse(`{"id":"13735","os":"linux","url":"https://storage.googleapis.com/video-annotation-tool-new/e2699bf0-9701-4de0-821a-27b458a8662a-converted-d624fe08-c22e-4774-80f8-b1a76455015c-data-1764585010701.mp4","name":"Task 98","events":[{"id":"584d0635-ca73-456d-a018-2a65c984825a","end":3.06,"data":{"x":47,"y":775,"text":"left-click","numClicks":1},"name":"click left-click","type":"click","start":2.943,"description":null,"screenshots":{"end":"https://storage.googleapis.com/video-annotation-tool-new/screenshot_7f926c50-63ec-40c1-91ca-3c8f34b6c56f.png","start":"https://storage.googleapis.com/video-annotation-tool-new/screenshot_08428867-d6a9-4db8-a8e9-87c0f7e1b541.png"},"includeScreenshots":true},{"id":"wait-584d0635-ca73-456d-a018-2a65c984825a-22322bfe-37af-495f-97be-a256d0049a72","end":22.165,"data":{"durationSeconds":19.105},"name":"wait 19.105s","type":"wait","start":3.06,"description":null,"screenshots":{"end":"https://storage.googleapis.com/video-annotation-tool-new/screenshot_7fe10018-97fe-4c49-804e-837e08ebde83.png","start":"https://storage.googleapis.com/video-annotation-tool-new/screenshot_a664ab8e-4cf2-458b-a792-22b30d191373.png"},"includeScreenshots":true},{"id":"22322bfe-37af-495f-97be-a256d0049a72","end":22.262,"data":{"x":223,"y":152,"text":"left-click","numClicks":1},"name":"click left-click","type":"click","start":22.165,"description":null,"screenshots":{"end":"https://storage.googleapis.com/video-annotation-tool-new/screenshot_8dce3dda-7ec5-415a-80eb-7e6a703dfbd2.png","start":"https://storage.googleapis.com/video-annotation-tool-new/screenshot_3ff4427e-fd3e-4f36-9471-4be506c22c3b.png"},"includeScreenshots":true},{"id":"729812d6-2f6c-46db-8876-b002273c0cb4","end":25.615,"data":{"x":239,"y":231,"text":"left-click","numClicks":1},"name":"click left-click","type":"click","start":25.428,"description":null,"screenshots":{"end":"https://storage.googleapis.com/video-annotation-tool-new/screenshot_0c76acd8-95c6-41b8-9b55-0cf872b6bbe5.png","start":"https://storage.googleapis.com/video-annotation-tool-new/screenshot_6f0771c2-7de6-4c52-ac03-c912d173d2ba.png"},"includeScreenshots":true},{"id":"wait-729812d6-2f6c-46db-8876-b002273c0cb4-2b4fcf3f-6dd6-4d83-bae7-e0d09f65522f","end":34.142,"data":{"durationSeconds":8.527},"name":"wait 8.527s","type":"wait","start":25.615,"description":null,"screenshots":{"end":"https://storage.googleapis.com/video-annotation-tool-new/screenshot_3428fdb2-740b-4084-b50a-a73c6f31d9a0.png","start":"https://storage.googleapis.com/video-annotation-tool-new/screenshot_7fabbf71-b9ea-44c9-8e63-b6f2c943bd7d.png"},"includeScreenshots":true},{"id":"2b4fcf3f-6dd6-4d83-bae7-e0d09f65522f","end":34.238,"data":{"x":221,"y":191,"text":"left-click","numClicks":1},"name":"click left-click","type":"click","start":34.142,"description":null,"screenshots":{"end":"https://storage.googleapis.com/video-annotation-tool-new/screenshot_18c30695-9070-4679-8850-85249d02bdeb.png","start":"https://storage.googleapis.com/video-annotation-tool-new/screenshot_1e1ce0a7-49a7-43d2-9b9a-e895c831ee14.png"},"includeScreenshots":true},{"id":"97906bcd-72e3-4daf-950e-9da5aebefaa6","end":38.202,"data":{"x":967,"y":734,"text":"left-click","numClicks":1},"name":"click left-click","type":"click","start":38.12,"description":null,"screenshots":{"end":"https://storage.googleapis.com/video-annotation-tool-new/screenshot_4a5a77ef-4330-46ce-923a-2b0441630feb.png","start":"https://storage.googleapis.com/video-annotation-tool-new/screenshot_46603893-7022-4927-b45f-8a5596b5dcae.png"},"includeScreenshots":true},{"id":"wait-97906bcd-72e3-4daf-950e-9da5aebefaa6-9e28d4a8-fe2f-4326-8f1c-248c0b9dd53c","end":55.616,"data":{"durationSeconds":17.414},"name":"wait 17.414s","type":"wait","start":38.202,"description":null,"screenshots":{"end":"https://storage.googleapis.com/video-annotation-tool-new/screenshot_5ecd5af0-3fbc-4be6-9701-da8afb514eb4.png","start":"https://storage.googleapis.com/video-annotation-tool-new/screenshot_c9d31a41-c8e9-4050-acf8-2c6dc16d9d5e.png"},"includeScreenshots":true},{"id":"9e28d4a8-fe2f-4326-8f1c-248c0b9dd53c","end":55.748,"data":{"x":1123,"y":686,"text":"left-click","numClicks":1},"name":"click left-click","type":"click","start":55.616,"description":null,"screenshots":{"end":"https://storage.googleapis.com/video-annotation-tool-new/screenshot_d29ce1a1-c8fc-48cf-ba1d-2a31245a78c1.png","start":"https://storage.googleapis.com/video-annotation-tool-new/screenshot_51d6c205-0d15-462e-87bc-e87cbe42007d.png"},"includeScreenshots":true},{"id":"wait-9e28d4a8-fe2f-4326-8f1c-248c0b9dd53c-7cde866d-65b2-4df1-bd7f-c527a6fe4011","end":69.527,"data":{"durationSeconds":13.779},"name":"wait 13.779s","type":"wait","start":55.748,"description":null,"screenshots":{"end":"https://storage.googleapis.com/video-annotation-tool-new/screenshot_2d71403c-8cc9-4f61-85e5-60d18ef5c4f8.png","start":"https://storage.googleapis.com/video-annotation-tool-new/screenshot_3973b9e1-a3f0-4c58-8f23-57827e97ba06.png"},"includeScreenshots":true},{"id":"7cde866d-65b2-4df1-bd7f-c527a6fe4011","end":69.602,"data":{"x":511,"y":150,"text":"left-click","numClicks":1},"name":"click left-click","type":"click","start":69.527,"description":null,"screenshots":{"end":"https://storage.googleapis.com/video-annotation-tool-new/screenshot_99c0162f-ce14-4797-9c34-960d0caf3b58.png","start":"https://storage.googleapis.com/video-annotation-tool-new/screenshot_e4a55c71-88f1-4c8a-813d-8cfbfb64dafa.png"},"includeScreenshots":true},{"id":"wait-7cde866d-65b2-4df1-bd7f-c527a6fe4011-a3464a6d-5c08-4ba8-b139-8fa3df4fa38b","end":85.613,"data":{"durationSeconds":16.011},"name":"wait 16.011s","type":"wait","start":69.602,"description":null,"screenshots":{"end":"https://storage.googleapis.com/video-annotation-tool-new/screenshot_b79f4ffc-cb8c-4061-85cb-72b48e5f1e68.png","start":"https://storage.googleapis.com/video-annotation-tool-new/screenshot_d2946f23-7fc4-4737-ae9c-5a39df41aaff.png"},"includeScreenshots":true},{"id":"a3464a6d-5c08-4ba8-b139-8fa3df4fa38b","end":85.729,"data":{"x":543,"y":413,"text":"left-click","numClicks":1},"name":"click left-click","type":"click","start":85.613,"description":null,"screenshots":{"end":"https://storage.googleapis.com/video-annotation-tool-new/screenshot_8a720031-0ab7-48c6-9ec8-5984367cdfd4.png","start":"https://storage.googleapis.com/video-annotation-tool-new/screenshot_6b2d2f44-0009-473e-9bd8-01e7a539ec29.png"},"includeScreenshots":true},{"id":"wait-a3464a6d-5c08-4ba8-b139-8fa3df4fa38b-440b8b4d-69a4-4980-b0ed-7a2110789d86","end":160.44,"data":{"durationSeconds":74.711},"name":"wait 74.711s","type":"wait","start":85.729,"description":null,"screenshots":{"end":"https://storage.googleapis.com/video-annotation-tool-new/screenshot_04d2ed75-8c20-4bb9-8724-2f5a92fb5d1a.png","start":"https://storage.googleapis.com/video-annotation-tool-new/screenshot_cec09a96-1dd5-47ee-9408-4abce43d38ad.png"},"includeScreenshots":true},{"id":"440b8b4d-69a4-4980-b0ed-7a2110789d86","end":167.568,"data":{"x":556,"y":415,"xEnd":537,"yEnd":389},"name":"drag: 1","type":"dragFromTo","start":160.44,"description":null,"screenshots":{"end":"https://storage.googleapis.com/video-annotation-tool-new/screenshot_5fe88c5a-7edc-4b7d-ad38-8cb7a7126de4.png","start":"https://storage.googleapis.com/video-annotation-tool-new/screenshot_08597e9a-7a5a-42a8-b0b5-bd613555b74c.png","dragRelease":"https://storage.googleapis.com/video-annotation-tool-new/screenshot_b48a5cc6-99c4-4127-81cb-54a9ffa13757.png"},"dragReleaseTime":167.568,"includeScreenshots":true},{"id":"wait-440b8b4d-69a4-4980-b0ed-7a2110789d86-77c6b5a1-0834-45ff-b103-074e2c5b0be0","end":173.077,"data":{"durationSeconds":5.509},"name":"wait 5.509s","type":"wait","start":167.568,"description":null,"screenshots":{"end":"https://storage.googleapis.com/video-annotation-tool-new/screenshot_b3969366-ef3a-4ad1-8c5d-5b8257f85d98.png","start":"https://storage.googleapis.com/video-annotation-tool-new/screenshot_2fb4b3ee-09b3-4b19-850c-046d6849fa1b.png"},"includeScreenshots":true},{"id":"77c6b5a1-0834-45ff-b103-074e2c5b0be0","end":173.222,"data":{"x":724,"y":720,"text":"left-click","numClicks":1},"name":"click left-click","type":"click","start":173.077,"description":null,"screenshots":{"end":"https://storage.googleapis.com/video-annotation-tool-new/screenshot_51106584-1df9-4687-bd87-458711ada2e1.png","start":"https://storage.googleapis.com/video-annotation-tool-new/screenshot_799f1a7f-2f83-46cd-b80c-e6db542971ff.png"},"includeScreenshots":true},{"id":"wait-77c6b5a1-0834-45ff-b103-074e2c5b0be0-8411f518-5ca9-4159-a490-5cc867f67e43","end":187.266,"data":{"durationSeconds":14.044},"name":"wait 14.044s","type":"wait","start":173.222,"description":null,"screenshots":{"end":"https://storage.googleapis.com/video-annotation-tool-new/screenshot_6c623d16-dfba-4a61-a8f1-e101fc865c2c.png","start":"https://storage.googleapis.com/video-annotation-tool-new/screenshot_1b3385c6-0026-4ba3-9264-5a72d6161ab1.png"},"includeScreenshots":true},{"id":"8411f518-5ca9-4159-a490-5cc867f67e43","end":187.378,"data":{"x":224,"y":149,"text":"left-click","numClicks":1},"name":"click left-click","type":"click","start":187.266,"description":null,"screenshots":{"end":"https://storage.googleapis.com/video-annotation-tool-new/screenshot_1d1e070a-aa95-4a94-af56-dfce2718e2c6.png","start":"https://storage.googleapis.com/video-annotation-tool-new/screenshot_1502db8f-9735-49d9-b13b-af8e2d6e41e2.png"},"includeScreenshots":true},{"id":"wait-8411f518-5ca9-4159-a490-5cc867f67e43-e5119433-174c-42c6-813f-1f770ab3d538","end":199.485,"data":{"durationSeconds":12.107},"name":"wait 12.107s","type":"wait","start":187.378,"description":null,"screenshots":{"end":"https://storage.googleapis.com/video-annotation-tool-new/screenshot_e50fef00-97bc-4285-aefe-fff20b14cd32.png","start":"https://storage.googleapis.com/video-annotation-tool-new/screenshot_d96a54b3-5173-464f-b2e1-7630b510ab82.png"},"includeScreenshots":true},{"id":"e5119433-174c-42c6-813f-1f770ab3d538","end":199.588,"data":{"x":270,"y":345,"text":"left-click","numClicks":1},"name":"click left-click","type":"click","start":199.485,"description":null,"screenshots":{"end":"https://storage.googleapis.com/video-annotation-tool-new/screenshot_ff5c0248-6287-4256-914a-92665e6134d9.png","start":"https://storage.googleapis.com/video-annotation-tool-new/screenshot_6a3a7925-0316-4363-ba91-e59e0d8ce5f7.png"},"includeScreenshots":true},{"id":"wait-e5119433-174c-42c6-813f-1f770ab3d538-5ed71b83-8e86-4a9b-bffa-978541551915","end":236.797,"data":{"durationSeconds":37.209},"name":"wait 37.209s","type":"wait","start":199.588,"description":null,"screenshots":{"end":"https://storage.googleapis.com/video-annotation-tool-new/screenshot_1b204d2d-d910-4be0-b1ca-349d04fa3bda.png","start":"https://storage.googleapis.com/video-annotation-tool-new/screenshot_fac53f07-5a92-462c-88cb-d5737588ed31.png"},"includeScreenshots":true},{"id":"5ed71b83-8e86-4a9b-bffa-978541551915","end":242.816,"data":{"text":"Brightness"},"name":"typing Brightness","type":"typing","start":236.797,"description":null,"screenshots":{"end":"https://storage.googleapis.com/video-annotation-tool-new/screenshot_c64b996a-119a-41c8-9442-4e1265ada0bf.png","start":"https://storage.googleapis.com/video-annotation-tool-new/screenshot_e2b1a34c-deb7-494f-bb59-7ce82096902c.png"},"includeScreenshots":true},{"id":"wait-5ed71b83-8e86-4a9b-bffa-978541551915-1dfbe3f6-681a-4701-ac45-b68e85dc12ed","end":255.793,"data":{"durationSeconds":12.977},"name":"wait 12.977s","type":"wait","start":242.816,"description":null,"screenshots":{"end":"https://storage.googleapis.com/video-annotation-tool-new/screenshot_bf63a898-304e-4b7a-ba0f-b621990ee593.png","start":"https://storage.googleapis.com/video-annotation-tool-new/screenshot_58c052c2-2f77-417d-adfb-5ad108ff727a.png"},"includeScreenshots":true},{"id":"1dfbe3f6-681a-4701-ac45-b68e85dc12ed","end":255.904,"data":{"x":949,"y":726,"text":"left-click","numClicks":1},"name":"click left-click","type":"click","start":255.793,"description":null,"screenshots":{"end":"https://storage.googleapis.com/video-annotation-tool-new/screenshot_94df3e18-0889-40d6-a7bf-03c2e72759e5.png","start":"https://storage.googleapis.com/video-annotation-tool-new/screenshot_5d824cd5-92eb-464c-9aea-e86e4f462b42.png"},"includeScreenshots":true}],"source":"video-annotation-tool","duration":"00:04:23","originUrl":"https://labeling-al.turing.com","rawEvents":[{"x":47,"y":775,"type":"mousedown","button":1,"clicks":1,"eventId":"92aab25d-3b1f-4a6e-aea0-7c3b2914f6d9","eventTime":2943,"eventTriggerTime":1764585014016},{"x":47,"y":775,"type":"mouseup","button":1,"clicks":1,"eventId":"584d0635-ca73-456d-a018-2a65c984825a","eventTime":3060,"eventTriggerTime":1764585014133},{"x":223,"y":152,"type":"mousedown","button":1,"clicks":1,"eventId":"67083764-759f-4acc-a005-5c729b4c8b44","eventTime":22165,"eventTriggerTime":1764585033238},{"x":223,"y":152,"type":"mouseup","button":1,"clicks":1,"eventId":"22322bfe-37af-495f-97be-a256d0049a72","eventTime":22262,"eventTriggerTime":1764585033335},{"x":239,"y":231,"type":"mousedown","button":1,"clicks":1,"eventId":"7318a5d4-0c5e-423b-86b7-dccc2d68df80","eventTime":25428,"eventTriggerTime":1764585036501},{"x":239,"y":231,"type":"mouseup","button":1,"clicks":1,"eventId":"729812d6-2f6c-46db-8876-b002273c0cb4","eventTime":25615,"eventTriggerTime":1764585036688},{"x":221,"y":191,"type":"mousedown","button":1,"clicks":1,"eventId":"09b7cdeb-b057-4b31-b2fb-a081061a9337","eventTime":34142,"eventTriggerTime":1764585045215},{"x":221,"y":191,"type":"mouseup","button":1,"clicks":1,"eventId":"2b4fcf3f-6dd6-4d83-bae7-e0d09f65522f","eventTime":34238,"eventTriggerTime":1764585045311},{"x":967,"y":734,"type":"mousedown","button":1,"clicks":1,"eventId":"71a20249-af6d-44c9-bfe7-89d69affc70c","eventTime":38120,"eventTriggerTime":1764585049193},{"x":967,"y":734,"type":"mouseup","button":1,"clicks":1,"eventId":"97906bcd-72e3-4daf-950e-9da5aebefaa6","eventTime":38202,"eventTriggerTime":1764585049275},{"x":1123,"y":686,"type":"mousedown","button":1,"clicks":1,"eventId":"5ab66e3d-a2ec-4722-bc95-11cd3812486c","eventTime":55616,"eventTriggerTime":1764585066689},{"x":1123,"y":686,"type":"mouseup","button":1,"clicks":1,"eventId":"9e28d4a8-fe2f-4326-8f1c-248c0b9dd53c","eventTime":55748,"eventTriggerTime":1764585066821},{"x":511,"y":150,"type":"mousedown","button":1,"clicks":1,"eventId":"dd052fc0-b03d-4748-ae0e-465f563e04ab","eventTime":69527,"eventTriggerTime":1764585080600},{"x":511,"y":150,"type":"mouseup","button":1,"clicks":1,"eventId":"7cde866d-65b2-4df1-bd7f-c527a6fe4011","eventTime":69602,"eventTriggerTime":1764585080675},{"x":543,"y":413,"type":"mousedown","button":1,"clicks":1,"eventId":"145cac48-b8d5-42df-ba25-3e9384af36c7","eventTime":85613,"eventTriggerTime":1764585096686},{"x":543,"y":413,"type":"mouseup","button":1,"clicks":1,"eventId":"a3464a6d-5c08-4ba8-b139-8fa3df4fa38b","eventTime":85729,"eventTriggerTime":1764585096802},{"x":556,"y":415,"type":"mousedown","button":1,"clicks":1,"eventId":"79e16d9b-c8d7-40bb-9bf9-9a2db3034cff","eventTime":160440,"eventTriggerTime":1764585171513},{"x":537,"y":389,"type":"mouseup","button":1,"clicks":0,"eventId":"440b8b4d-69a4-4980-b0ed-7a2110789d86","eventTime":167568,"eventTriggerTime":1764585178641},{"x":724,"y":720,"type":"mousedown","button":1,"clicks":1,"eventId":"07fe070a-3caf-4808-aa9f-b4461eb4badd","eventTime":173077,"eventTriggerTime":1764585184150},{"x":724,"y":720,"type":"mouseup","button":1,"clicks":1,"eventId":"77c6b5a1-0834-45ff-b103-074e2c5b0be0","eventTime":173222,"eventTriggerTime":1764585184295},{"x":224,"y":149,"type":"mousedown","button":1,"clicks":1,"eventId":"f6c2ab2a-fe6d-46dd-9e29-b36cf815f4ec","eventTime":187266,"eventTriggerTime":1764585198339},{"x":224,"y":149,"type":"mouseup","button":1,"clicks":1,"eventId":"8411f518-5ca9-4159-a490-5cc867f67e43","eventTime":187378,"eventTriggerTime":1764585198451},{"x":270,"y":345,"type":"mousedown","button":1,"clicks":1,"eventId":"aec53999-2a0d-4d1c-b8a1-96fe22515800","eventTime":199485,"eventTriggerTime":1764585210558},{"x":270,"y":345,"type":"mouseup","button":1,"clicks":1,"eventId":"e5119433-174c-42c6-813f-1f770ab3d538","eventTime":199588,"eventTriggerTime":1764585210661},{"type":"keydown","altKey":false,"ctrlKey":false,"eventId":"aae6dff6-9d2a-4173-a811-523ce389abc8","keycode":42,"metaKey":false,"rawcode":65505,"shiftKey":true,"eventTime":236580,"isCapsLockOn":false,"eventTriggerTime":1764585247653},{"type":"keydown","altKey":false,"ctrlKey":false,"eventId":"5ed71b83-8e86-4a9b-bffa-978541551915","keycode":48,"metaKey":false,"rawcode":66,"shiftKey":true,"eventTime":236797,"isCapsLockOn":false,"eventTriggerTime":1764585247870},{"type":"keyup","altKey":false,"ctrlKey":false,"eventId":"6c59468d-bcd0-4bf2-ad3b-b2ba5e70286e","keycode":48,"metaKey":false,"rawcode":66,"shiftKey":true,"eventTime":236929,"eventTriggerTime":1764585248002},{"type":"keyup","altKey":false,"ctrlKey":false,"eventId":"75862844-fbfe-4982-88c8-9a0c17b21a12","keycode":42,"metaKey":false,"rawcode":65505,"shiftKey":true,"eventTime":237329,"eventTriggerTime":1764585248402},{"type":"keydown","altKey":false,"ctrlKey":false,"eventId":"9dfc43a9-48a1-4690-a3e6-971cb46e4134","keycode":19,"metaKey":false,"rawcode":114,"shiftKey":false,"eventTime":238813,"isCapsLockOn":false,"eventTriggerTime":1764585249886},{"type":"keyup","altKey":false,"ctrlKey":false,"eventId":"dab6759c-8ca6-4d0c-9745-62cf540192bb","keycode":19,"metaKey":false,"rawcode":114,"shiftKey":false,"eventTime":238928,"eventTriggerTime":1764585250001},{"type":"keydown","altKey":false,"ctrlKey":false,"eventId":"5577adaf-f3c8-4d8a-81f3-4469367b4456","keycode":23,"metaKey":false,"rawcode":105,"shiftKey":false,"eventTime":239057,"isCapsLockOn":false,"eventTriggerTime":1764585250130},{"type":"keyup","altKey":false,"ctrlKey":false,"eventId":"2ff7e042-0b36-4ac3-8667-e85c10cce005","keycode":23,"metaKey":false,"rawcode":105,"shiftKey":false,"eventTime":239140,"eventTriggerTime":1764585250213},{"type":"keydown","altKey":false,"ctrlKey":false,"eventId":"079cc621-73dd-4986-ba6a-2b04fd68126f","keycode":34,"metaKey":false,"rawcode":103,"shiftKey":false,"eventTime":239617,"isCapsLockOn":false,"eventTriggerTime":1764585250690},{"type":"keyup","altKey":false,"ctrlKey":false,"eventId":"35dbda7a-b69c-41c3-a3c5-cf6391967a19","keycode":34,"metaKey":false,"rawcode":103,"shiftKey":false,"eventTime":239725,"eventTriggerTime":1764585250798},{"type":"keydown","altKey":false,"ctrlKey":false,"eventId":"f48b129c-0c35-48ff-a0bb-33a6f357cab1","keycode":35,"metaKey":false,"rawcode":104,"shiftKey":false,"eventTime":239817,"isCapsLockOn":false,"eventTriggerTime":1764585250890},{"type":"keyup","altKey":false,"ctrlKey":false,"eventId":"8d7fe661-e50d-4e0e-8f4b-fdedd8a8de5f","keycode":35,"metaKey":false,"rawcode":104,"shiftKey":false,"eventTime":239912,"eventTriggerTime":1764585250985},{"type":"keydown","altKey":false,"ctrlKey":false,"eventId":"e8003d37-fc2a-4438-b8ff-c5b966a65d7e","keycode":20,"metaKey":false,"rawcode":116,"shiftKey":false,"eventTime":240174,"isCapsLockOn":false,"eventTriggerTime":1764585251247},{"type":"keyup","altKey":false,"ctrlKey":false,"eventId":"78a71fe6-1582-4e36-b619-24e8b9a6fc93","keycode":20,"metaKey":false,"rawcode":116,"shiftKey":false,"eventTime":240321,"eventTriggerTime":1764585251394},{"type":"keydown","altKey":false,"ctrlKey":false,"eventId":"0d748d8f-2860-4011-b43b-070d9fb6cc1f","keycode":49,"metaKey":false,"rawcode":110,"shiftKey":false,"eventTime":241544,"isCapsLockOn":false,"eventTriggerTime":1764585252617},{"type":"keyup","altKey":false,"ctrlKey":false,"eventId":"e27dae0f-2308-497b-9666-c113f747ba6f","keycode":49,"metaKey":false,"rawcode":110,"shiftKey":false,"eventTime":241645,"eventTriggerTime":1764585252718},{"type":"keydown","altKey":false,"ctrlKey":false,"eventId":"2cf790ea-3386-4f1b-9bbd-3211a8bd9f7a","keycode":18,"metaKey":false,"rawcode":101,"shiftKey":false,"eventTime":241916,"isCapsLockOn":false,"eventTriggerTime":1764585252989},{"type":"keyup","altKey":false,"ctrlKey":false,"eventId":"a05204e3-44be-4a69-b768-03eca0de9798","keycode":18,"metaKey":false,"rawcode":101,"shiftKey":false,"eventTime":241980,"eventTriggerTime":1764585253053},{"type":"keydown","altKey":false,"ctrlKey":false,"eventId":"e50ed777-b94a-4186-91cc-7c9dbedcd4d9","keycode":31,"metaKey":false,"rawcode":115,"shiftKey":false,"eventTime":242432,"isCapsLockOn":false,"eventTriggerTime":1764585253505},{"type":"keyup","altKey":false,"ctrlKey":false,"eventId":"08489b8c-6565-4cb8-b909-f4b84513bf91","keycode":31,"metaKey":false,"rawcode":115,"shiftKey":false,"eventTime":242552,"eventTriggerTime":1764585253625},{"type":"keydown","altKey":false,"ctrlKey":false,"eventId":"48323230-757d-4447-b894-8873b758f758","keycode":31,"metaKey":false,"rawcode":115,"shiftKey":false,"eventTime":242697,"isCapsLockOn":false,"eventTriggerTime":1764585253770},{"type":"keyup","altKey":false,"ctrlKey":false,"eventId":"1b5893fa-c286-41c6-9eaf-4df1867b2fe8","keycode":31,"metaKey":false,"rawcode":115,"shiftKey":false,"eventTime":242816,"eventTriggerTime":1764585253889},{"x":948,"y":725,"type":"mousedown","button":1,"clicks":1,"eventId":"02dcd734-c47f-4301-85b3-28ed09d8eed8","eventTime":255793,"eventTriggerTime":1764585266866},{"x":949,"y":726,"type":"mouseup","button":1,"clicks":1,"eventId":"1dfbe3f6-681a-4701-ac45-b68e85dc12ed","eventTime":255904,"eventTriggerTime":1764585266977}],"appVersion":"v1.5.2","description":"Task 98","originalUrl":"https://storage.googleapis.com/video-annotation-tool-new/d624fe08-c22e-4774-80f8-b1a76455015c-data-1764585010701.webm","scaleFactor":1,"screenResolution":"1920x1024","recordingStartTime":1764585011073,"systemStatsAtRecordingStart":{"cpu":{"usage":"8.18%"},"memory":{"total":"15.62 GB","active":"2.58 GB","usagePercent":"16.54%"}},"isEventsPostProcessingCompleted":true}`);
+
+      let currentEvent = null;
+      function setCurrentEvent(current) {
+        if (current === currentEvent) return;
+
+        currentEvent = current;
+
+        document
+          .querySelector('p[is=event-info][is-current]')
+          ?.removeAttribute('is-current');
+
+        if (currentEvent) {
+          const newCurrent = document.querySelector(
+            `p[is=event-info][event-id="${currentEvent.id}"]`
+          );
+
+          newCurrent?.setAttribute('is-current', 'is-current');
+          newCurrent?.scrollIntoView({
+            behavior: 'smooth',
+            block: 'center',
+          });
+        }
+      }
+
+      // Generate events
+      const eventsContainer = document.querySelector('.events-container');
+      for (const event of task.events ?? []) {
+        eventsContainer.insertAdjacentHTML(
+          'beforeend',
+          `<p is="event-info" event='${JSON.stringify(event)}' event-id='${
+            event.id
+          }'></p>`
+        );
+      }
+
+      delegate(eventsContainer, 'click', 'p[is=event-info]', (e, target) => {
+        const eventId = target.getAttribute('event-id');
+        const event = task.events.find((e) => e.id === eventId);
+
+        if (!event) {
+          console.warn(`Event with id ${eventId} does not exist`);
+          return;
+        }
+        setCurrentEvent(event);
+        videoPlayer.currentTime = event.start;
+      });
+
+      // Video sync to current event on play
+      const videoPlayer = document.querySelector('#video-player');
+
+      videoPlayer.addEventListener(
+        'timeupdate',
+        throttle(() => {
+          // Your code to handle timeupdate event
+          const event = findEventByTime(videoPlayer.currentTime);
+          console.debug(`At time: ${videoPlayer.currentTime} event is`, event);
+
+          setCurrentEvent(event);
+        }, 1000)
+      );
+
+      // Utils
+      function throttle(func, delay) {
+        let timeout;
+        return function (...args) {
+          if (timeout) return;
+          timeout = setTimeout(() => {
+            func.apply(this, args);
+            timeout = null;
+          }, delay);
+        };
+      }
+
+      function findEventByTime(time) {
+        const events = task.events;
+        let left = 0;
+        let right = events.length - 1;
+
+        while (left <= right) {
+          const mid = Math.floor((left + right) / 2);
+          const event = events[mid];
+
+          if (event.start <= time && time <= event.end) {
+            return event;
+          }
+
+          if (event.start > time) {
+            right = mid - 1;
+          } else {
+            left = mid + 1;
+          }
+        }
+
+        return null;
+      }
+
+      function delegate(container, event, selector, handler) {
+        container.addEventListener(event, (e) => {
+          const target = e.target.closest(selector);
+
+          if (!target || !container.contains(target)) {
+            return;
+          }
+
+          handler(event, target);
+        });
+      }
+    </script>
+  </body>
+</html>

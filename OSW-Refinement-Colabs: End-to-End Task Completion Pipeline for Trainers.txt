@@ -1,0 +1,431 @@
+Initial Setup Configuration – Workstation Setup & PyAutoGUI Reference:
+This is a one-time setup process. After initial configuration, you can reuse the same workstation for all future tasks.
+Why Use GCP Cloud Workstation?
+•             Standardized Environment: Everyone works in an identical Ubuntu environment
+•             Consistent Resolution: Ensures coordinate accuracy across all recordings
+•             No Local System Impact: Your personal computer resources remain free
+1 Launch GCP Cloud Workstation
+1.        Navigate to the GCP workstation console on the turing-delivery-apac-dev GCP Project.
+2.          Create Your Workstation (First Time Only):
+–            Click on “Create Workstation”
+–            Use the naming convention: workstation-<turing.com account id>
+Example: workstation-johnsmith
+–       Set the configuration for the workstation as: config-osw-workstation 
+–        Set Environment Variable (Important!):
+In the workstation creation page, look for "Environment variables" section
+Add the following variable:
+Name: CHROME_REMOTE_DESKTOP_DEFAULT_DESKTOP_SIZES
+Value: 1920x1080
+This ensures your remote desktop resolution is set correctly for accurate coordinate capture
+–            Keep all other default settings
+–            Click “Create”
+3.          Start Your Workstation:
+–           Locate your workstation in the list
+–           Click the “Start” button
+–           Wait for the status to change from “Starting” to “Running” (takes 1-2 minutes)4.2 Remote Access via VS Code IDE (Streaming Model)
+The GCP Cloud Workstation provides VS Code IDE access through browser streaming, meaning you don’t need to install anything on your local machine.
+Step 1: Launch VS Code IDE
+1.          Once your workstation is running, click the “Launch” button
+
+2.          A new browser tab will open with the VS Code IDE interface
+3.          Follow the on-screen prompts to customize your IDE (you can skip this initially)Step 2: Configure Browser Access Inside VS Code
+To access the Chrome browser within your VS Code IDE:
+1.          Go to the Extensions panel (Ctrl + Shift + X or click the Extensions icon)
+2.          Search for “Browser Lite”
+
+3.          Install the extension if not already installed
+4.          Open Browser Lite settings:
+–            Click on the gear icon next to Browser Lite
+–            Select “Extension Settings”
+5.          Find “Full path to the executable”
+6.          Set the path to: /usr/bin/google-chrome
+7.          Save the settings
+
+4.3 Remote Access via Chrome Remote Desktop (Recommended)
+Chrome Remote Desktop provides full desktop access to your workstation, which is essential for using the Activity Monitor application.
+Step 1: Set Up Chrome Remote Desktop
+1.          In your VS Code IDE terminal (open via Menu ☰ → Terminal → New Terminal):
+
+2.          Visit the Chrome Remote Desktop setup page in your local browser:
+–            Go to Set up via SSH
+
+3.          Click “Begin” → “Next” → “Authorize”
+4.          Copy the Debian Linux command that appears (it will look like this):
+
+5.          Paste the command into your VS Code terminal:
+–            Use Ctrl + Shift + V to paste in the terminal
+–            You may be prompted to authorize clipboard access (click “Allow”)
+
+6.          Set Your PIN:
+–            You will be prompted: “Enter a six-digit PIN:”
+–            Enter a 6-digit numeric PIN (e.g., 123456)
+–            Re-enter the same PIN to verify
+–            Remember this PIN - you’ll need it every time you connect
+7.          Verify Connection:
+–         After running the initialization command, your Cloud Workstation should appear online in the list of remote devices on the Chrome Remote Desktop Remote Access page:
+
+
+Step 2: Connect to Your Workstation
+1.	When you click on the workstation entry, you will be prompted to enter your PIN:
+
+2.	Then, click the blue arrow to proceed to your remote environment.
+3.	You now have full desktop access to your Ubuntu workstation!
+Step 3: Understanding the Interface
+•             You’ll see a full Ubuntu desktop environment
+
+•            The Chrome Remote Desktop control panel slides out from the right side of the screen
+•             From here you can:
+–            Disconnect from the session
+–            Adjust display settings
+
+Step 4: Configure Display Settings (Important!)
+To ensure accurate coordinate capture, configure these settings in the Chrome Remote Desktop control panel:
+Click on the menu icon (three dots or arrow) on the right edge of the screen to open the Chrome Remote Desktop control panel
+Display Settings:
+Unselect both "High DPI mode" and “Resize to fit”
+
+Important Notes:
+•             When you stop your workstation from the GCP console, it will show as “Offline” in Chrome Remote Desktop
+•             The connection automatically resumes when you restart the workstation
+•             You don’t need to reconfigure Chrome Remote Desktop each time
+•             You only need to enter your PIN again when reconnecting
+
+
+OSW-Refinement-Colabs: End-to-End Task Completion Pipeline for Trainers
+This document outlines the standard, end-to-end pipeline for completing a task within the OSW-Refinedment-Colabs project. The goal is to produce a refined and accurate ipynb notebook that meticulously documents the process of task completion, focusing on the actions performed within the Virtual Machine (VM) environment.
+1. Initial Setup and Pre-flight Check
+The task starts with an existing ipynb notebook containing the initial draft of the task steps. This notebook will follow the strict structure: Instruction, Step, Observation, Thought, Action.
+
+Trainer Action Checklist
+Open VM Environment: Start the Ubuntu VM and the specific application the Colab task is based on.
+Initial Configuration: Set up the VM and application to the exact initial state required for the entire task to be executed. This is considered the "Step 0" or initial setup phase.
+Review Instructions: Thoroughly read the "Instruction" section and mentally walk through all "Steps" to ensure a clear understanding of the task.
+
+
+2. Refining the Colab Notebook
+The core of the process is to refine the notebook's contents by accurately documenting the visual state and the automation commands (pyautogui) for each step.
+Step 0: Initial State Documentation
+Before executing any steps, the notebook must be updated to capture the initial setup.
+
+Insert Cell: Below the "Step" section for Step 1 (initial setup), insert a new markdown cell.
+Capture UI: Take a complete screenshot of the VM's Ubuntu desktop, including the application UI, at a resolution of 1920x1080.
+Add Screenshot: Add the screenshot to the inserted cell.
+Update Observation: Review and edit the "Observation" section for Step 0 to accurately describe the visual state shown in the screenshot.
+
+Section
+Trainer Action
+Output/Requirement
+Step 1 (Setup)
+Insert Cell & Capture Screenshot
+Must be a 1920x1080 UI screenshot of the complete VM
+Observation
+Edit Text
+Must match the visual state of the screenshot
+
+Step 1 and Subsequent Steps (The Iterative Loop)
+You will iterate through each step in the notebook, performing the actions in the VM first, and then documenting.
+
+Crucial Workflow:
+
+First Pass (Execution): Go to the application in the VM and perform the action described in the "Instruction" for the current step. Do this for all steps in the task to ensure they are logically sound and complete the task successfully.
+Second Pass (Documentation): Once you are confident that the steps are correct, start from Step 1 again, performing the action and immediately documenting it as follows:
+
+Section
+Trainer Action
+Check/Requirement
+Step
+Perform the action in the VM
+Ensure the action leads to the desired next state.
+Observation
+Take a screenshot of the resultant UI after the action is performed and insert it below the current Step section.
+Edit the text observation to match the new UI screenshot.
+Thought
+Check the existing thought process.
+Edit the thought if the action performed, or the context of the step, deviates from the original plan. If the original step was incorrect, this section must justify the change.
+Action
+Type the pyautogui command that executes the current step.
+The command must be precise and directly related to the action taken.
+
+
+Note: If you determine the original steps in the notebook are incorrect at any point, you must edit the "Thought" and "Observation" sections to reflect the revised, correct process.
+3. Example Structure
+The following is an example of the expected format within the ipynb notebook:
+Instruction
+
+
+The overall goal is to navigate to the user profile settings and change the display name.
+Step 0: Setting up the VM and Application
+Element
+Content
+Step
+Open the GIMP and open the specific image
+
+
+
+Observation
+I can see GIMP (GNU Image Manipulation Program) is open with an image of a grey and white cat with yellow eyes. The image is titled "[Cat] (imported)-2.0 (RGB color 8-bit gamma integer, GIMP built-in sRGB, 1 layer) 1024x1024 - GIMP" as shown in the window title. The cat image appears to be the main content in the editor.
+
+
+The GIMP interface shows the standard layout with a toolbox on the left side containing various tools including Move, Pick a color, and Move the active layer options. There's a color palette on the right side showing various color swatches. The main menu bar is at the top with options like File, Edit, Select, View, Image, Layer, Colors, Tools, Filters, Windows, and Help.
+
+
+The workspace shows a ruler grid surrounding the image area. At the bottom of the interface, there's information about the file "Cat.jpg (9.8 MB)" with zoom level indicators. The current active tool appears to be the Move tool as indicated in the left panel.
+
+
+The main menu bar is currently visible with "Tools" being one of the options in the top menu, positioned between "Colors" and "Filters".
+Thought
+Since we're starting fresh with no previous actions, I need to plan how to add the text "Thank You" to the bottom of the image with font size 45 and grey color as specified in the goal.
+
+
+To add text in GIMP, I'll need to:
+1. Select the Text tool
+2. Configure the text properties (font size 45, grey color)
+3. Click on the bottom of the image to place the text
+4. Type "Thank You"
+
+
+Looking at the current state, I need to first access the text tool. In GIMP, the text tool can be accessed in multiple ways:
+- From the toolbox on the left
+- From the Tools menu in the menu bar
+- Using keyboard shortcuts
+
+
+Based on the current screenshot, the logical next action would be to click on the "Tools" menu from the top menu bar. This will open a dropdown menu containing various tools including the Text tool. Clicking on "Tools" is the first step in our workflow to add text to the image.
+
+
+By clicking on the Tools menu, I expect a dropdown menu to appear showing different tool options, including the Text tool which we'll need to select in a subsequent step. This action is perfectly aligned with our goal since we need to access the text tool to add the required text to the image.
+
+
+Action
+pyautogui.click(420,76)
+
+Step 1: Clicking on dropdown
+Element
+Content
+
+
+
+
+
+
+
+Observation
+I'm looking at a GIMP (GNU Image Manipulation Program) window showing a cat image being edited. The interface has:
+
+
+- The top menu bar with File, Edit, Select, View, Image, Layer, Colors, Tools, Filters, Windows, Help options
+- A Tools dropdown menu is currently open, showing various tool options:
+ - Selection Tools
+ - Paint Tools
+ - Transform Tools
+ - Paths
+ - Text (with "T" keyboard shortcut shown)
+ - GEGL Operation...
+ - Color Picker (with "O" keyboard shortcut)
+ - Measure
+ - Zoom
+ - Toolbox
+ - Default Colors
+ - Swap Colors
+
+
+The main editing area shows a gray and white cat with yellow eyes on a white background. The image is titled "[Cat] (imported)-2.0 (RGB color 8-bit gamma integer, GIMP built-in sRGB, 1 layer) 768x512 - GIMP".
+
+
+The right panel shows various tool properties and color palettes. The left side has the GIMP toolbox with various editing tools. The current dropdown menu from clicking on "Tools" in the menu bar shows "Text" as one of the options.
+
+
+Thought
+I can see that after clicking on the "Tools" menu, a dropdown menu has appeared showing various tools available in GIMP. This is the expected result from the previous action, which was to click on the "Tools" menu to access the text tool options.
+
+
+Looking at our goal, we need to add the text "Thank You" to the bottom of the image with font size 45 and grey color. To achieve this, we need to first select the Text tool. The Text tool is visible in the dropdown menu that has appeared after clicking on "Tools".
+
+
+To continue making progress toward our goal, I need to select the Text tool from this dropdown menu. This will allow us to then configure the text properties (font size and color) and place the text at the bottom of the image.
+
+
+Among the options in the dropdown menu, I can see "Text" (with the keyboard shortcut "T") is available. Selecting the Text tool is the logical next step because:
+1. We've already opened the Tools menu
+2. The Text tool is exactly what we need to add text to the image
+3. After selecting the Text tool, we can configure its properties and add our "Thank You" text
+
+
+Once I select the Text tool, I expect the dropdown menu to close and the Text tool to become active. This will likely show text-specific options in the tool properties panel, where we can then set the font size to 45 and choose a grey color before clicking on the image to place our text.
+Action
+pyautogui.click(448,208)
+
+Step 2: Navigating to Profile Settings
+Element
+Content
+
+
+
+
+
+
+
+Observation
+GIMP is currently open with an image of a gray and white cat. The image appears to be the main focus in the editing area. I can see that the Text tool has been selected as indicated by the text options panel displayed on the left side of the interface.
+
+
+In the text options panel, I can see:
+- Font is set to Sans-serif
+- Size is currently set to 46
+- Antialiasing is turned off (marked with X)
+- Hinting is set to "Full"
+- The color field shows a gray color
+- There are justify options (alignment buttons)
+- Several numeric input fields for spacing and other text properties
+
+
+The GIMP interface shows the typical layout with toolbox on the left, image canvas in the center, and layer/tool options panels on the right. The image is a close-up photograph of a gray cat with white markings and yellow eyes, displayed against a dark gray workspace background.
+
+
+The text tool appears to be active, but no text has been placed on the image yet. The current size value is almost correct for our goal (46 vs. the required 45).
+Thought
+Based on the current screenshot, I can see that we have successfully selected the Text tool in GIMP. This is the expected outcome after clicking on "Tools" in the menu bar and then selecting "Text" from the dropdown menu. The text tool options are now displayed on the left side of the interface.
+
+
+Looking at our progress toward the goal:
+1. We've clicked on "Tools" menu (completed)
+2. We've selected the Text tool (completed)
+3. We need to set the font size to 45 (currently it shows 46)
+4. We need to set the color to grey (there appears to be a grey color selected already, but we should verify it's the right shade)
+5. We need to add the text "Thank You" at the bottom of the image
+
+
+The next logical step would be to adjust the font size from 46 to 45. I can see the text size field already shows "46", which is close but not exactly what we need. We need to change this value to 45.
+
+
+Looking at the size field, I can see that it's a numeric input field with "46" displayed. Double-clicking on this number would typically allow us to select the entire number for editing, which would be the most efficient way to change it from 46 to 45. Once we double-click on the "46", it should become highlighted, allowing us to type in the new value of "45".
+
+
+After changing the font size, we would then need to:
+1. Verify the color is properly set to grey
+2. Click on the image to place the text cursor
+3. Type "Thank You"
+4. Position the text at the bottom of the image
+
+
+Double-clicking on the size value "46" is the most logical next action because it's a direct step toward meeting our specified font size requirement, and it's a natural progression in configuring the text tool before placing text on the image.
+Action
+pyautogui.doubleClick(122,350)
+
+
+🖱️ Mouse Controls (pyautogui)
+# --- Movement ---
+pyautogui.moveTo(x, y, duration=1)        # Move to absolute screen position
+pyautogui.moveRel(dx, dy, duration=1)     # Move relative to current position
+pyautogui.position()                      # Get current mouse coordinates
+pyautogui.size()                          # Get screen resolution
+
+# --- Clicking ---
+pyautogui.click(x, y)                     # Left click (optionally at x,y)
+pyautogui.doubleClick(x, y)               # Double left click
+pyautogui.rightClick(x, y)                # Right click
+pyautogui.middleClick(x, y)               # Middle click
+pyautogui.tripleClick(x, y)               # Triple click
+
+# --- Press & Release ---
+pyautogui.mouseDown(x, y, button='left')  # Press (hold down) mouse button
+pyautogui.mouseUp(x, y, button='left')    # Release mouse button
+pyautogui.click(button='right')           # Explicit button argument
+
+# --- Dragging ---
+pyautogui.dragTo(x, y, duration=1, button='left')   # Drag to absolute coords
+pyautogui.dragRel(dx, dy, duration=1, button='left')# Drag relative to pos
+pyautogui.drag(xOffset, yOffset, duration=1)        # Alias for dragRel()
+
+# --- Scrolling ---
+pyautogui.scroll(500)                     # Vertical scroll (+up / -down)
+pyautogui.vscroll(-200)                   # Vertical scroll (explicit)
+pyautogui.hscroll(200)                    # Horizontal scroll
+
+
+⌨️ Keyboard Controls (pyautogui)
+# --- Typing ---
+pyautogui.write("Hello World", interval=0.1)   # Type text with delay
+pyautogui.typewrite("Hello")                   # Alias for write()
+
+# --- Single Key Press ---
+pyautogui.press("enter")                       # Press one key
+pyautogui.press(["left", "backspace", "enter"])# Press sequence of keys
+
+# --- Hold & Release ---
+pyautogui.keyDown("shift")                     # Hold down a key
+pyautogui.keyUp("shift")                       # Release key
+
+# --- Combos ---
+pyautogui.hotkey("ctrl", "c")                  # Combo (copy)
+pyautogui.hotkey("ctrl", "shift", "esc")       # Multi-key combo
+
+# --- Arrow Keys ---
+pyautogui.press("up")                          # Up arrow
+pyautogui.press("down")                        # Down arrow
+pyautogui.press("left")                        # Left arrow
+pyautogui.press("right")                       # Right arrow
+
+# --- Navigation Keys ---
+pyautogui.press("tab")                         # Tab
+pyautogui.press("esc")                         # Escape
+pyautogui.press("home")                        # Home
+pyautogui.press("end")                         # End
+pyautogui.press("pageup")                      # Page Up
+pyautogui.press("pagedown")                    # Page Down
+
+# --- Editing Keys ---
+pyautogui.press("backspace")                   # Backspace
+pyautogui.press("delete")                      # Delete
+pyautogui.press("insert")                      # Insert
+pyautogui.press("space")                       # Spacebar
+pyautogui.press("enter")                       # Enter
+
+# --- Function Keys ---
+pyautogui.press("f1")                          # F1
+pyautogui.press("f5")                          # Refresh
+pyautogui.press("f12")                         # Dev tools (browser)
+
+# --- Modifier Keys ---
+pyautogui.press("shift")                       # Shift
+pyautogui.press("ctrl")                        # Ctrl
+pyautogui.press("alt")                         # Alt
+pyautogui.press("win")                         # Windows key
+pyautogui.press("command")                     # Command (macOS)
+
+# --- Lock Keys ---
+pyautogui.press("capslock")                    # Caps Lock
+pyautogui.press("numlock")                     # Num Lock
+pyautogui.press("scrolllock")                  # Scroll Lock
+
+
+Installing And Setting up the Activity Monitor
+
+You can install the activity monitor using the following link and opening it on the browser of your VM.
+
+https://storage.googleapis.com/video-annotation-tool-develop/activity-monitor-app/activity-monitor.deb
+
+Install Activity Monitor on Ubuntu
+Method 1: Using GUI 
+1.          Navigate to Downloads Folder:
+–            Open File Manager (Files application)
+–            Go to the Downloads folder
+–            Find the .deb file you just downloaded
+2.          Install the Package:
+–            Right-click on the .deb file
+
+–            Select “Open With Software Install” or “Open With GDebi Package Installer”
+
+–         	Click the Select button, and then click the Install button.
+–          Enter your password if prompted
+–          Wait for installation to complete
+Method 2: Using Terminal (Alternative)
+1.          Open Terminal:
+–            Press Ctrl + Alt + T
+–            Or search for “Terminal” in Applications
+2.          Install the Package: sudo dpkg -i /home/user/Downloads/activity-monitor.deb
+3.          If there are dependency errors, run: sudo apt-get install -f
+4.          Verify Installation:  which activity-monitor
+            You should see the path to the installed application.
+
+
